@@ -1,17 +1,12 @@
 import Link from 'next/link';
 import Rotator from './rotator';
 import ConnectCard from './connect-card';
+import { getRandomIds } from '@/lib/memoryStore';
 
 export const dynamic = 'force-dynamic';
 
-async function getRandomIds() {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL ?? ''}/api/videos/random`, { cache: 'no-store' });
-  const json = await res.json();
-  return (json?.data ?? []) as string[];
-}
-
 export default async function LandingPage() {
-  const ids = await getRandomIds();
+  const ids = getRandomIds();
 
   return (
     <main className="min-h-screen bg-black text-white grid grid-cols-12">

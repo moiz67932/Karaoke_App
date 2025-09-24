@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { allSessions, saveSessions } from '@/lib/memoryStore';
+import { allSessions } from '@/lib/memoryStore';
 import type { ApiEnvelope } from '@/types';
 
 export const dynamic = 'force-dynamic';
@@ -13,15 +13,14 @@ export async function POST(req: Request) {
       return NextResponse.json<ApiEnvelope<null>>({ ok: false, error: 'SESSION_ID_REQUIRED' }, { status: 400 });
     }
 
-    const sessions = await allSessions();
-    const idx = sessions.findIndex(s => s.sessionId === sessionId);
+  const sessions = allSessions();
+  const idx = sessions.findIndex(s => s.sessionId === sessionId);
     if (idx === -1) {
       return NextResponse.json<ApiEnvelope<null>>({ ok: false, error: 'SESSION_NOT_FOUND' }, { status: 404 });
     }
 
     // remove the session (or mark inactive if preferred)
-    sessions.splice(idx, 1);
-    await saveSessions(sessions);
+  sessions.splice(idx, 1);
 
     return NextResponse.json<ApiEnvelope<{ message: string }>>({ ok: true, data: { message: 'Logged out' } });
   } catch (e: any) {

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { allSessions, saveSessions, uuid } from '@/lib/memoryStore';
+import { allSessions, saveSession, uuid } from '@/lib/memoryStore';
 import type { ApiEnvelope, DeviceInfo } from '@/types';
 import { safeName } from '@/lib/device';
 
@@ -11,7 +11,7 @@ const MAX_DEVICES = 3;
 export async function POST(req: Request) {
   const body = await req.json().catch(() => ({}));
   const { sessionId, deviceName, userAgent } = body as { sessionId?: string; deviceName?: string; userAgent?: string };
-  const sessions = await allSessions();
+  const sessions = allSessions();
   const s = sessions.find(x => x.sessionId === (sessionId || ''));
   if (!s) return NextResponse.json<ApiEnvelope<null>>({ ok: false, error: 'SESSION_NOT_FOUND' }, { status: 404 });
 
@@ -24,9 +24,9 @@ export async function POST(req: Request) {
   const normName = safeName(deviceName);
   const existing = s.devices.find(d => (userAgent && d.userAgent === userAgent) || d.name === normName);
   if (existing) {
-    existing.lastActive = now;
-    s.updatedAt = now;
-    await saveSessions(sessions);
+  existing.lastActive = now;
+  s.updatedAt = now;
+  saveSession(s);
     return NextResponse.json<ApiEnvelope<DeviceInfo>>({ ok: true, data: existing });
   }
 
@@ -43,7 +43,7 @@ export async function POST(req: Request) {
   };
   s.devices.push(device);
   s.updatedAt = now;
-  await saveSessions(sessions);
+  saveSession(s);
 
   return NextResponse.json<ApiEnvelope<DeviceInfo>>({ ok: true, data: device });
 }

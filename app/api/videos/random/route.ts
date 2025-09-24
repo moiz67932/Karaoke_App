@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
 export async function GET() {
-  const ids = await getRandomIds();
+  const ids = getRandomIds();
   // return first 20 randomized
   const shuffled = [...ids].sort(() => Math.random() - 0.5).slice(0, 20);
   return NextResponse.json<ApiEnvelope<string[]>>({ ok: true, data: shuffled });

@@ -1,6 +1,6 @@
 import type { SessionV0 as Session, Device, Business } from "@/types"
 import { mockBusiness, mockUserVideos } from "./mock-data"
-import store from "./store"
+import store from "@/lib/store"
 
 // In-memory session storage (in production, use Redis or database)
 const sessions = new Map<string, Session>()

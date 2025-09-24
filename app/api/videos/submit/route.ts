@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { allSessions, saveSessions } from '@/lib/memoryStore';
+import { allSessions, saveSession } from '@/lib/memoryStore';
 import type { ApiEnvelope, VideoItem, UserMessage } from '@/types';
 
 export const dynamic = 'force-dynamic';
@@ -9,7 +9,7 @@ export const runtime = 'nodejs';
 export async function POST(req: Request) {
   const body = await req.json().catch(() => ({}));
   const { sessionId, video, user } = body as { sessionId: string; video: VideoItem; user?: UserMessage };
-  const sessions = await allSessions();
+  const sessions = allSessions();
   const s = sessions.find(x => x.sessionId === (sessionId || ''));
   if (!s) return NextResponse.json<ApiEnvelope<null>>({ ok: false, error: 'SESSION_NOT_FOUND' }, { status: 404 });
 
@@ -17,7 +17,7 @@ export async function POST(req: Request) {
   const item: VideoItem = { id: String(video.id), title: video.title || '', submittedBy: user };
   s.queue.push(item);
   s.updatedAt = Date.now();
-  await saveSessions(sessions);
+  saveSession(s);
 
   return NextResponse.json<ApiEnvelope<VideoItem>>({ ok: true, data: item });
 }
