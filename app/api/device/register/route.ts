@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { allSessions, saveSessions, uuid } from '@/lib/store';
+import { allSessions, saveSessions, uuid } from '@/lib/memoryStore';
 import type { ApiEnvelope, DeviceInfo } from '@/types';
 import { safeName } from '@/lib/device';
 

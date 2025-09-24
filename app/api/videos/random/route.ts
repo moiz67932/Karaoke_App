@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getRandomIds } from '@/lib/store';
+import { getRandomIds } from '@/lib/memoryStore';
 import type { ApiEnvelope } from '@/types';
 
 export const dynamic = 'force-dynamic';

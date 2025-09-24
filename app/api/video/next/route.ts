@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { allSessions, getRandomIds, saveSessions } from '@/lib/store';
+import { allSessions, getRandomIds, saveSessions } from '@/lib/memoryStore';
 import type { ApiEnvelope, VideoItem } from '@/types';
 
 export const dynamic = 'force-dynamic';

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { allSessions } from '@/lib/store';
+import { allSessions } from '@/lib/memoryStore';
 import type { ApiEnvelope } from '@/types';
 
 export const dynamic = 'force-dynamic';
