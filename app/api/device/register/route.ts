@@ -11,9 +11,15 @@ const MAX_DEVICES = 3;
 export async function POST(req: Request) {
   const body = await req.json().catch(() => ({}));
   const { sessionId, deviceName, userAgent } = body as { sessionId?: string; deviceName?: string; userAgent?: string };
+  if (!sessionId) {
+    return NextResponse.json<ApiEnvelope<null>>({ ok: false, error: 'SESSION_ID_REQUIRED' }, { status: 400 });
+  }
   const sessions = allSessions();
   const s = sessions.find(x => x.sessionId === (sessionId || ''));
   if (!s) return NextResponse.json<ApiEnvelope<null>>({ ok: false, error: 'SESSION_NOT_FOUND' }, { status: 404 });
+  if (!safeName(deviceName)) {
+    return NextResponse.json<ApiEnvelope<null>>({ ok: false, error: 'DEVICE_NAME_REQUIRED' }, { status: 400 });
+  }
 
   // prune devices older than 24h (optional hardening)
   const now = Date.now();

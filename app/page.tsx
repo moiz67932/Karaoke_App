@@ -6,7 +6,7 @@ import { getRandomIds } from '@/lib/memoryStore';
 export const dynamic = 'force-dynamic';
 
 export default async function LandingPage() {
-  const ids = getRandomIds();
+  const ids = await getRandomIds();
 
   return (
     <main className="min-h-screen bg-black text-white grid grid-cols-12">

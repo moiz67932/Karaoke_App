@@ -25,7 +25,7 @@ export async function POST(req: Request) {
     });
   }
 
-  const pool = getRandomIds();
+  const pool = await getRandomIds();
   const id = pool[Math.floor(Math.random() * pool.length)];
   return NextResponse.json<ApiEnvelope<{ source: 'random'; id: string }>>({
     ok: true, data: { source: 'random', id }
